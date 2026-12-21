@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planner | Daily Meal Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <strong>Daily Meal Planner</strong>
+
+            <a href="Home.html">Home</a>
+            <a href="Planner.html" aria-current="page">Planner</a>
+            <a href="About.html">About</a>
+            <a href="Help.html">Help</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <h1>Meal Planner</h1>
+
+        <section>
+
+            <h2>Daily Goals</h2>
+
+            <div class="row">
+
+                <label>
+                    Date
+                    <input type="date" id="date" required>
+                </label>
+
+                <label>
+                    Calories (kcal)
+                    <input type="number" id="kcal"
+                           min="1" placeholder="2000" required>
+                </label>
+
+                <label>
+                    Protein (g)
+                    <input type="number" id="protein"
+                           min="1" placeholder="120" required>
+                </label>
+
+            </div>
+
+        </section>
+
+        <section>
+
+            <h2>Search Food</h2>
+
+            <form id="search" class="row">
+
+                <input type="text" id="query"
+                       placeholder="Enter a food name"
+                       aria-label="Food name"
+                       maxlength="100" required>
+
+                <button type="submit">Search</button>
+
+            </form>
+
+            <p id="feedback"></p>
+
+        </section>
+
+        <section>
+
+            <h2>Search Result</h2>
+
+            <form id="add" hidden>
+
+                <label for="foods">Food Name</label>
+
+                <select id="foods" required></select>
+
+                <p id="facts"></p>
+
+                <div class="row">
+
+                    <label>
+                        Weight (g)
+                        <input type="number" id="grams"
+                               min="0.01" max="100000"
+                               step="any" value="100" required>
+                    </label>
+
+                    <label>
+                        Meal
+                        <select id="meal" required></select>
+                    </label>
+
+                    <button type="submit">Add</button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <section>
+
+            <h2>My Daily Plan</h2>
+
+            <div id="list"></div>
+
+        </section>
+
+        <section>
+
+            <h2>Daily Summary</h2>
+
+            <p id="summary"></p>
+
+            <div class="plot">
+                <canvas id="plot"></canvas>
+            </div>
+
+        </section>
+
+        <section>
+
+            <button type="button" id="save">Save Plan</button>
+
+            <button type="button" id="open" class="light">
+                Open Saved Plan
+            </button>
+
+            <p id="state"></p>
+
+            <p>
+                Note: Meal plans are shared by date.
+                Saving a plan will replace any existing plan
+                for the selected date.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Daily Meal Planner | Data from USDA FoodData Central</p>
+    </footer>
+
+    <script src="/chart.js"></script>
+    <script src="/alerts.js"></script>
+    <script type="module" src="planner.js"></script>
+
+</body>
+
+</html>

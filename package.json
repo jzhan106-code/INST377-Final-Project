@@ -1,0 +1,21 @@
+{
+  "name": "daily-meal-planner",
+  "version": "1.0.0",
+  "description": "INST377 Final Project - Daily Meal Planner",
+  "author": "Jiayang Zhang",
+  "license": "ISC",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.0",
+    "body-parser": "^2.2.0",
+    "dotenv": "^16.5.0",
+    "express": "^5.1.0",
+    "chart.js": "^4.4.0",
+    "sweetalert2": "^11.17.0"
+  }
+}
