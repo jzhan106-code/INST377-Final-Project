@@ -24,8 +24,7 @@ const supabase = supabaseClient.createClient(
 
 
 
-app.get("/", async function(req, res) {
-    const nutrition = await import("./public/nutrition.mjs");
+app.get("/", function(req, res) {
     res.sendFile("public/Home.html", { root: __dirname });
 });
 
@@ -43,6 +42,7 @@ app.get("/alerts.js", function(req, res) {
 
 
 app.get("/api/foods", async function(req, res) {
+    const nutrition = await import("./public/nutrition.mjs");
 
     const query = req.query.q;
 
