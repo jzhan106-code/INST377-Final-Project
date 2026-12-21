@@ -3,7 +3,6 @@ const express = require("express");
 const bodyParser = require("body-parser");
 const supabaseClient = require("@supabase/supabase-js");
 const dotenv = require("dotenv");
-const nutrition = require("./public/nutrition.mjs");
 
 dotenv.config();
 
@@ -25,7 +24,8 @@ const supabase = supabaseClient.createClient(
 
 
 
-app.get("/", function(req, res) {
+app.get("/", async function(req, res) {
+    const nutrition = await import("./public/nutrition.mjs");
     res.sendFile("public/Home.html", { root: __dirname });
 });
 
@@ -113,6 +113,7 @@ app.get("/api/foods", async function(req, res) {
 });
 
 app.get("/api/plans", async function(req, res) {
+    const nutrition = await import("./public/nutrition.mjs");
 
     const date = req.query.date;
 
@@ -160,6 +161,7 @@ app.get("/api/plans", async function(req, res) {
 });
 
 app.post("/api/plans", async function(req, res) {
+    const nutrition = await import("./public/nutrition.mjs");
 
     const plan = req.body;
 
